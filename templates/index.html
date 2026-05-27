@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Pattern Search App</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .container{
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result{
+            margin-top: 20px;
+            background: #eeeeee;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Pattern Search Using File Upload</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Upload Input Text File</label>
+        <input type="file" name="textfile" required>
+
+        <label>Upload Pattern File</label>
+        <input type="file" name="patternfile" required>
+
+        <button type="submit">Search Pattern</button>
+
+    </form>
+
+    {% if result is not none %}
+
+    <div class="result">
+
+        <h3>Output</h3>
+
+        <p><b>Pattern Position:</b> {{ result }}</p>
+
+        <p><b>Text Length:</b> {{ txt_len }}</p>
+
+        <p><b>Pattern Length:</b> {{ pat_len }}</p>
+
+        <p><b>Execution Time:</b> {{ execution_time }} seconds</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
